@@ -11,10 +11,17 @@ def display_chat(chat_history):
                 f"max-width:70%;text-align:right;font-size:1.15em;font-weight:500'>"
                 f"{text}</div>", unsafe_allow_html=True
             )
-        else:
+        elif sender == "Bot":
             st.markdown(
                 f"<div style='background:#f1f1f6;color:#222;padding:15px 20px;"
                 f"margin-right:auto;margin-bottom:12px;border-radius:12px;"
                 f"max-width:70%;text-align:left;font-size:1.15em;font-weight:500'>"
+                f"{text}</div>", unsafe_allow_html=True
+            )
+        elif sender == "System":
+            st.markdown(
+                f"<div style='background:#CBC3E3;color:#222;padding:10px 18px;"
+                f"margin-right:auto;margin-bottom:6px;border-radius:10px;"
+                f"max-width:60%;text-align:left;font-size:1em;font-weight:400'>"
                 f"{text}</div>", unsafe_allow_html=True
             )

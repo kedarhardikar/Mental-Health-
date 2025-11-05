@@ -8,7 +8,6 @@ if not os.path.exists(SESSION_PATH):
     os.makedirs(SESSION_PATH)
 
 def list_sessions():
-    # Return tuples of (id, display_title)
     sessions = []
     for f in os.listdir(SESSION_PATH):
         if f.endswith(".json"):
@@ -16,7 +15,7 @@ def list_sessions():
             with open(os.path.join(SESSION_PATH, f), "r") as file:
                 try:
                     hist = json.load(file)
-                    title = hist[0]['text'][:40] if hist else f"Chat {sid[:6]}"
+                    title = hist[0]['text'] if hist and hist[0]["sender"] == "System" else f"Chat {sid[:6]}"
                 except Exception:
                     title = f"Chat {sid[:6]}"
             sessions.append((sid, title))
@@ -26,9 +25,9 @@ def load_session(session_id):
     with open(os.path.join(SESSION_PATH, f"{session_id}.json"), "r") as f:
         return json.load(f)
 
-def create_session(name="Untitled Chat"):
+def create_session(name="Untitled"):
     session_id = str(uuid.uuid4())
-    chat_history = [{"sender":"System","text":name}]
+    chat_history = [{"sender": "System", "text": name}]
     save_session(session_id, chat_history)
     return session_id, chat_history
 
@@ -40,10 +39,10 @@ def rename_session(session_id, new_title):
     path = os.path.join(SESSION_PATH, f"{session_id}.json")
     if not os.path.exists(path):
         return
-    with open(path,"r+") as f:
+    with open(path, "r+") as f:
         hist = json.load(f)
-        if hist:
+        if hist and hist[0]["sender"] == "System":
             hist[0]["text"] = new_title
         f.seek(0)
-        f.truncate(0)
+        f.truncate()
         json.dump(hist, f)
