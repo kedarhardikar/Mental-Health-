@@ -103,7 +103,7 @@ def generate_llm_response(user_message, session_sentiment, chat_history):
         "Respond naturally, using your own expertise. Prioritize empathy and helpfulness, never cite sources by name, and do not give medical advice."
     )
     try:
-        final_response_obj = llm.invoke(final_prompt, temprature=0.7)
+        final_response_obj = llm.invoke(final_prompt)
         response = getattr(final_response_obj, "content", "I am here for you. How can I help?").strip()
     except Exception as e:
         response = f"I'm having a little trouble right now, but I'm still here to listen. Error: {e}"

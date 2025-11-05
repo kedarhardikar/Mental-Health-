@@ -27,7 +27,13 @@ def load_session(session_id):
 
 def create_session(name="Untitled"):
     session_id = str(uuid.uuid4())
-    chat_history = [{"sender": "System", "text": name}]
+    chat_history = [
+        {"sender": "System", "text": name},
+        {
+            "sender": "Bot",
+            "text": "Hi, I'm your mental health support chatbot. I'm here to help answer any questions you have, listen, and support you without judgment. How can I help you today?"
+        }
+    ]
     save_session(session_id, chat_history)
     return session_id, chat_history
 
